@@ -13,6 +13,7 @@ import { AssetLibraryComponent } from './features/asset-library/asset-library.co
 
 export const routes: Routes = [
   // 1. External Pages (No Sidebar)
+  // { path: '', component: CreateCampaignComponent, pathMatch: 'full' }, 
   { path: '', component: LandingComponent, pathMatch: 'full' }, 
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },

@@ -1,117 +1,174 @@
+<!-- create-campaign.component.html (COMPLETE UPDATED VERSION) -->
 <div class="architect-wrapper">
   <div class="architect-container">
     <h1 class="main-title">CAMPAIGN ARCHITECT</h1>
 
-    <div class="form-section">
-      <label class="vibe-label">Campaign Name:</label>
-      <input type="text" class="vibe-input" placeholder="Enter campaign name...">
+    <!-- Error Display -->
+    <div *ngIf="errorMessage" class="error-box">
+      {{errorMessage}}
     </div>
 
-    <div class="input-grid">
+    <form [formGroup]="campaignForm" (ngSubmit)="generateCampaign()">
+      
+      <!-- Campaign Basics -->
       <div class="form-section">
-        <label class="vibe-label">Campaign Objectives:</label>
-        <select class="vibe-select">
-          <option>Brand Awareness</option>
-          <option>Sales / Conversions</option>
-          <option>Lead Generation</option>
-        </select>
+        <label class="vibe-label">Campaign Name <span style="color:red">*</span>:</label>
+        <input type="text" formControlName="campaignName" class="vibe-input" placeholder="Enter campaign name...">
       </div>
+
+      <div class="input-grid">
+        <div class="form-section">
+          <label class="vibe-label">Campaign Objectives <span style="color:red">*</span>:</label>
+          <select formControlName="objectives" class="vibe-select">
+            <option>Brand Awareness</option>
+            <option>Sales / Conversions</option>
+            <option>Lead Generation</option>
+          </select>
+        </div>
+        <div class="form-section">
+          <label class="vibe-label">Duration <span style="color:red">*</span>:</label>
+          <input type="text" formControlName="duration" class="vibe-input" placeholder="e.g. 2 Weeks / 30 Days">
+        </div>
+      </div>
+
+      <!-- Platforms -->
       <div class="form-section">
-        <label class="vibe-label">Duration:</label>
-        <input type="text" class="vibe-input" placeholder="e.g. 2 Weeks / 30 Days">
+        <label class="vibe-label">Platform Channels:</label>
+        <div class="check-row">
+          <label class="custom-check">
+            <input type="checkbox"> <span></span> Instagram
+          </label>
+          <label class="custom-check">
+            <input type="checkbox"> <span></span> Meta / Facebook
+          </label>
+          <label class="custom-check">
+            <input type="checkbox"> <span></span> Google Ads
+          </label>
+        </div>
       </div>
-    </div>
 
-    <div class="form-section">
-      <label class="vibe-label">Platform Channels (Select all that apply):</label>
-      <div class="check-row">
-        <label class="custom-check"><input type="checkbox" checked> <span></span> Instagram</label>
-        <label class="custom-check"><input type="checkbox"> <span></span> Meta / Facebook</label>
-        <label class="custom-check"><input type="checkbox"> <span></span> Google Ads</label>
+      <div class="section-divider"></div>
+
+      <!-- Brand & Product -->
+      <h2 class="section-header">BRAND & PRODUCT IDENTITY</h2>
+      
+      <div class="input-grid">
+        <div class="form-section">
+          <label class="vibe-label">Brand Name <span style="color:red">*</span>:</label>
+          <input type="text" formControlName="brandName" class="vibe-input" placeholder="e.g. VibeBeauty">
+        </div>
+        <div class="form-section">
+          <label class="vibe-label">Product Name <span style="color:red">*</span>:</label>
+          <input type="text" formControlName="productName" class="vibe-input" placeholder="e.g. Glow Serum">
+        </div>
       </div>
+
+      <div class="input-grid">
+        <div class="form-section">
+          <label class="vibe-label">Product Category <span style="color:red">*</span>:</label>
+          <input type="text" formControlName="category" class="vibe-input" placeholder="e.g. Skincare / Cosmetics">
+        </div>
+        <div class="form-section">
+          <label class="vibe-label">Price <span style="color:red">*</span>:</label>
+          <input type="text" formControlName="price" class="vibe-input" placeholder="e.g. $45.00">
+        </div>
+      </div>
+
+      <!-- Key Inputs for Prompt Generation -->
+      <div class="form-section">
+        <label class="vibe-label">Product Highlights <span style="color:red">*</span>:</label>
+        <textarea formControlName="highlights" class="vibe-textarea" 
+                  placeholder="What makes this product special? e.g. reduces blemishes, controls oil"></textarea>
+      </div>
+
+      <div class="form-section">
+        <label class="vibe-label">Ingredients:</label>
+        <textarea formControlName="ingredients" class="vibe-textarea" 
+                  placeholder="List key ingredients e.g. niacinamide, zinc pca"></textarea>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Visuals -->
+      <h2 class="section-header">VISUALS & TARGETING</h2>
+
+      <div class="form-section">
+        <label class="vibe-label">Visual Elements <span style="color:red">*</span>:</label>
+        <textarea formControlName="visuals" class="vibe-textarea" 
+                  placeholder="Colors, lighting: e.g. lavender, blush, soft lighting"></textarea>
+      </div>
+
+      <!-- Audience & Tone (chips - simplified) -->
+      <div class="input-grid">
+        <div class="form-section">
+          <label class="vibe-label">Target Audience:</label>
+          <select formControlName="ageGroup" class="vibe-select">
+            <option>18–24</option>
+            <option>25–34</option>
+            <option>35–44</option>
+            <option>45+</option>
+          </select>
+        </div>
+        <div class="form-section">
+          <label class="vibe-label">Tone / Vibe:</label>
+          <select formControlName="tone" class="vibe-select">
+            <option>Luxury</option>
+            <option>Cheerful</option>
+            <option>Professional</option>
+            <option>Bold</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- File Uploads -->
+      <div class="upload-row">
+        <!-- <div class="form-section">
+          <label class="vibe-label">Product Image <span style="color:red">*</span>:</label>
+          <input type="file" (change)="onProductImageSelected($event)" accept="image/*" class="vibe-input">
+          <small *ngIf="productImage" class="file-name">{{productImage.name}}</small>
+        </div> -->
+        <div class="form-section">
+          <label>Product Image <span style="color:red">*</span>:</label>
+          <input type="file" (change)="onProductImageSelected($event)" accept="image/*">
+          <small *ngIf="productImage">{{productImage.name}}</small>
+        </div>
+        <div class="form-section">
+          <label class="vibe-label">Reference Style (optional):</label>
+          <!-- <input type="file" (change)="onReferenceImageSelected($event)" accept="image/*" class="vibe-input">
+          <small *ngIf="referenceImage" class="file-name">{{referenceImage.name}}</small> -->
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <div class="footer-action">
+        <!-- <button type="submit" class="vibe-btn-primary" 
+                [disabled]="isGenerating || campaignForm.invalid || !productImage">
+          {{ isGenerating ? 'Generating Ad...' : 'Generate Campaign Ad' }}
+        </button> -->
+        <button class="vibe-btn-primary" (click)="generateCampaign()" [disabled]="isGeneratingImage">
+          {{ isGeneratingImage ? 'Generating...' : 'Generate Ad' }}
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Preview Section -->
+    <div *ngIf="generatedImageUrl" class="preview-section">
+      <h3 style="color: #4f46e5; text-align: center;">✅ Generated Campaign Ad</h3>
+      <img [src]="generatedImageUrl" [alt]="'Generated Ad'" style="max-width: 100%; max-height: 500px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: block; margin: 20px auto;">
     </div>
-
-    <div class="section-divider"></div>
-
-    <h2 class="section-header">BRAND & PRODUCT IDENTITY</h2>
     
-    <div class="input-grid">
-  <div class="form-section">
-    <label class="vibe-label">Brand Name:</label>
-    <input type="text" class="vibe-input" placeholder="e.g. VibeBeauty">
-  </div>
-  
-  <div class="form-section">
-    <label class="vibe-label">Product Name:</label>
-    <input type="text" class="vibe-input" placeholder="e.g. Glow Serum">
-  </div>
-</div>
-
-    <div class="input-grid">
-      <div class="form-section">
-        <label class="vibe-label">Product Category:</label>
-        <input type="text" class="vibe-input" placeholder="e.g. Skincare / Cosmetics">
+    <!-- <img *ngIf="generatedImageUrl" [src]="generatedImageUrl" style="max-width:100%;border-radius:15px;"> -->
+    <div *ngIf="textVariations.length" class="text-ads-section">
+      <h3>Social Media Ad Copy (3 Variations)</h3>
+      <div *ngFor="let variation of textVariations; let i = index" class="ad-card">
+        <h4>Variation {{ i + 1 }}</h4>
+        <p><strong>{{ variation.headline }}</strong></p>
+        <p>{{ variation.body }}</p>
+        <p><em>{{ variation.cta }}</em></p>
+        <div class="hashtags">{{ variation.hashtags.join(' ') }}</div>
       </div>
-      <div class="form-section">
-        <label class="vibe-label">Price / Budget Point:</label>
-        <input type="text" class="vibe-input" placeholder="e.g. $45.00">
-      </div>
-    </div>
+    </div> 
 
-    <div class="form-section">
-      <label class="vibe-label">Product Highlights:</label>
-      <textarea class="vibe-textarea" placeholder="What makes this product special?"></textarea>
-    </div>
-
-    <div class="form-section">
-      <label class="vibe-label">Ingredients:</label>
-      <textarea class="vibe-textarea" placeholder="List key ingredients (if applicable)..."></textarea>
-    </div>
-
-    <div class="section-divider"></div>
-
-    <h2 class="section-header">VISUALS & TARGETING</h2>
-
-    <div class="form-section">
-      <label class="vibe-label">Visual Elements (Colors, Lighting, Composition):</label>
-      <textarea class="vibe-textarea" placeholder="Describe the look: e.g. Neon colors, soft side-lighting, minimalist background..."></textarea>
-    </div>
-
-    <div class="form-section">
-      <label class="vibe-label">Target Audience (Age Group):</label>
-      <div class="chip-row">
-        <button class="vibe-chip active">18–24</button>
-        <button class="vibe-chip">25–34</button>
-        <button class="vibe-chip">35–44</button>
-        <button class="vibe-chip">45+</button>
-      </div>
-    </div>
-
-    <div class="form-section">
-      <label class="vibe-label">Tone / Vibe:</label>
-      <div class="chip-row">
-        <button class="vibe-chip-purple">Cheerful</button>
-        <button class="vibe-chip-purple">Luxury</button>
-        <button class="vibe-chip-purple">Professional</button>
-        <button class="vibe-chip-purple">Bold</button>
-      </div>
-    </div>
-
-    <div class="upload-row">
-      <div class="upload-box">
-        <label class="vibe-label">Product Images:</label>
-        <button class="vibe-btn-sm">Upload Photos</button>
-      </div>
-      <div class="upload-box">
-        <label class="vibe-label">Reference Styles:</label>
-        <button class="vibe-btn-sm">Upload Style Ref</button>
-      </div>
-    </div>
-
-    <div class="footer-action">
-      <button class="vibe-btn-primary" routerLink="/creative-studio">
-    Proceed to Creative Studio
-  </button>
-    </div>
   </div>
 </div>
